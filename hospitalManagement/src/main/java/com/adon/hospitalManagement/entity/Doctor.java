@@ -5,12 +5,12 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 @Entity
-@ToString
 @Getter
 @Setter
 public class Doctor {
@@ -22,13 +22,13 @@ public class Doctor {
     private String name;
 
     @Column(nullable = false, length = 100)
-    private String specialisation;
+    private String specialization;
 
     @Column(nullable = false)
     private String email;
 
     @OneToMany(mappedBy = "doctor")
-    private List<Appointment> appointments;
+    private List<Appointment> appointments = new ArrayList<>();
 
     @ManyToMany(mappedBy = "doctors")
     private Set<Department> departments = new HashSet<>();
